@@ -178,7 +178,7 @@ const GoalDetail = ({ user }) => {
               </svg>
             </div>
             <h2 className="text-3xl font-bold text-gray-800 mb-3">Congratulations!</h2>
-            <p className="text-lg text-gray-600 mb-6">
+            <p id="celebration-description" className="text-lg text-gray-600 mb-6">
               You've reached your savings goal for <strong>{goal.name}</strong>!
             </p>
             <Button
