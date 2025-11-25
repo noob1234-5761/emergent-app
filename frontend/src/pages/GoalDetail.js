@@ -170,7 +170,7 @@ const GoalDetail = ({ user }) => {
 
       {/* Celebration Modal */}
       <Dialog open={showCelebration} onOpenChange={setShowCelebration}>
-        <DialogContent className="max-w-md">
+        <DialogContent className="max-w-md" aria-describedby="celebration-description">
           <div className="text-center py-8">
             <div className="w-20 h-20 rounded-full bg-emerald-100 flex items-center justify-center mx-auto mb-6">
               <svg className="w-12 h-12 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
