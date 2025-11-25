@@ -392,10 +392,11 @@ const GoalDetail = ({ user }) => {
 
       {/* Add Deposit Modal */}
       <Dialog open={showDepositModal} onOpenChange={setShowDepositModal}>
-        <DialogContent>
+        <DialogContent aria-describedby="deposit-modal-description">
           <DialogHeader>
             <DialogTitle>Add Transaction</DialogTitle>
           </DialogHeader>
+          <p id="deposit-modal-description" className="sr-only">Add a deposit or withdrawal to your savings goal</p>
           <div className="space-y-4 py-4">
             <div>
               <Label>Transaction Type</Label>
