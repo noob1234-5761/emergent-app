@@ -149,15 +149,24 @@ def scrape_product_price(url: str) -> Optional[dict]:
         response = requests.get(url, headers=headers, timeout=10)
         soup = BeautifulSoup(response.content, 'html.parser')
         
-        # Try common price selectors
+        import re
+        potential_prices = []
+        
+        # Try common price selectors with priority
         price_selectors = [
-            {'selector': 'span[class*="price"]', 'attr': 'text'},
-            {'selector': 'div[class*="price"]', 'attr': 'text'},
-            {'selector': '[itemprop="price"]', 'attr': 'content'},
-            {'selector': 'meta[property="og:price:amount"]', 'attr': 'content'},
+            {'selector': 'meta[property="og:price:amount"]', 'attr': 'content', 'priority': 10},
+            {'selector': 'meta[property="product:price:amount"]', 'attr': 'content', 'priority': 10},
+            {'selector': '[itemprop="price"]', 'attr': 'content', 'priority': 9},
+            {'selector': 'span[class*="price-current"]', 'attr': 'text', 'priority': 8},
+            {'selector': 'span[class*="price_current"]', 'attr': 'text', 'priority': 8},
+            {'selector': 'div[class*="price-current"]', 'attr': 'text', 'priority': 8},
+            {'selector': 'span[class*="product-price"]', 'attr': 'text', 'priority': 7},
+            {'selector': 'span[class*="sale-price"]', 'attr': 'text', 'priority': 7},
+            {'selector': 'div[class*="product-price"]', 'attr': 'text', 'priority': 6},
+            {'selector': 'span[class*="price"]', 'attr': 'text', 'priority': 5},
+            {'selector': 'div[class*="price"]', 'attr': 'text', 'priority': 4},
         ]
         
-        price = None
         for sel in price_selectors:
             elements = soup.select(sel['selector'])
             for elem in elements:
@@ -166,15 +175,28 @@ def scrape_product_price(url: str) -> Optional[dict]:
                 else:
                     text = elem.get(sel['attr'], '').strip()
                 
-                # Extract price from text
-                import re
-                price_match = re.search(r'[\$\€\£]?\s?([0-9,]+\.?[0-9]*)', text)
-                if price_match:
-                    price_str = price_match.group(1).replace(',', '')
-                    price = float(price_str)
-                    break
-            if price:
-                break
+                # Extract price from text - better regex to capture dollars and cents
+                price_matches = re.findall(r'[\$\€\£]?\s?([0-9]{1,3}(?:,?[0-9]{3})*(?:\.[0-9]{2})?)', text)
+                for price_match in price_matches:
+                    try:
+                        price_str = price_match.replace(',', '')
+                        price_val = float(price_str)
+                        
+                        # Filter out unrealistic prices
+                        # Skip very small prices (likely shipping, tax, etc.) and very large ones
+                        if 1.0 < price_val < 100000:
+                            potential_prices.append({
+                                'price': price_val,
+                                'priority': sel['priority'],
+                                'text': text[:50]  # Store context
+                            })
+                    except ValueError:
+                        continue
+        
+        # Sort by priority, then by price (higher prices more likely to be product price)
+        potential_prices.sort(key=lambda x: (x['priority'], x['price']), reverse=True)
+        
+        price = potential_prices[0]['price'] if potential_prices else None
         
         # Try to get product image
         image_url = None
