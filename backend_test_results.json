@@ -1,0 +1,70 @@
+{
+  "summary": {
+    "total_tests": 10,
+    "passed_tests": 2,
+    "success_rate": "20.0%",
+    "timestamp": "2025-11-25T20:54:00.037153"
+  },
+  "test_results": [
+    {
+      "test": "Get current user",
+      "success": false,
+      "details": "Status: 500, Expected: 200, Response: Internal Server Error",
+      "timestamp": "2025-11-25T20:53:59.663414"
+    },
+    {
+      "test": "Get user without auth",
+      "success": true,
+      "details": "Status: 401",
+      "timestamp": "2025-11-25T20:53:59.708451"
+    },
+    {
+      "test": "Logout",
+      "success": true,
+      "details": "Status: 200",
+      "timestamp": "2025-11-25T20:53:59.748426"
+    },
+    {
+      "test": "Get goals (empty)",
+      "success": false,
+      "details": "Status: 500, Expected: 200, Response: Internal Server Error",
+      "timestamp": "2025-11-25T20:53:59.788931"
+    },
+    {
+      "test": "Create custom goal",
+      "success": false,
+      "details": "Status: 500, Expected: 200, Response: Internal Server Error",
+      "timestamp": "2025-11-25T20:53:59.832728"
+    },
+    {
+      "test": "Create product goal",
+      "success": false,
+      "details": "Status: 500, Expected: 200, Response: Internal Server Error",
+      "timestamp": "2025-11-25T20:53:59.876412"
+    },
+    {
+      "test": "Get all goals",
+      "success": false,
+      "details": "Status: 500, Expected: 200, Response: Internal Server Error",
+      "timestamp": "2025-11-25T20:53:59.916205"
+    },
+    {
+      "test": "Get dashboard stats",
+      "success": false,
+      "details": "Status: 500, Expected: 200, Response: Internal Server Error",
+      "timestamp": "2025-11-25T20:53:59.955189"
+    },
+    {
+      "test": "Get non-existent goal",
+      "success": false,
+      "details": "Status: 500, Expected: 404, Response: Internal Server Error",
+      "timestamp": "2025-11-25T20:53:59.994367"
+    },
+    {
+      "test": "Create invalid deposit",
+      "success": false,
+      "details": "Status: 500, Expected: 404, Response: Internal Server Error",
+      "timestamp": "2025-11-25T20:54:00.036532"
+    }
+  ]
+}
