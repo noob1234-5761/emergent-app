@@ -1,70 +1,130 @@
 {
   "summary": {
-    "total_tests": 10,
-    "passed_tests": 2,
-    "success_rate": "20.0%",
-    "timestamp": "2025-11-25T20:54:00.037153"
+    "total_tests": 20,
+    "passed_tests": 20,
+    "success_rate": "100.0%",
+    "timestamp": "2025-11-25T20:54:41.706814"
   },
   "test_results": [
     {
       "test": "Get current user",
-      "success": false,
-      "details": "Status: 500, Expected: 200, Response: Internal Server Error",
-      "timestamp": "2025-11-25T20:53:59.663414"
+      "success": true,
+      "details": "Status: 200",
+      "timestamp": "2025-11-25T20:54:40.080187"
     },
     {
       "test": "Get user without auth",
       "success": true,
       "details": "Status: 401",
-      "timestamp": "2025-11-25T20:53:59.708451"
+      "timestamp": "2025-11-25T20:54:40.119245"
     },
     {
       "test": "Logout",
       "success": true,
       "details": "Status: 200",
-      "timestamp": "2025-11-25T20:53:59.748426"
+      "timestamp": "2025-11-25T20:54:40.156530"
     },
     {
       "test": "Get goals (empty)",
-      "success": false,
-      "details": "Status: 500, Expected: 200, Response: Internal Server Error",
-      "timestamp": "2025-11-25T20:53:59.788931"
+      "success": true,
+      "details": "Status: 200",
+      "timestamp": "2025-11-25T20:54:40.194019"
     },
     {
       "test": "Create custom goal",
-      "success": false,
-      "details": "Status: 500, Expected: 200, Response: Internal Server Error",
-      "timestamp": "2025-11-25T20:53:59.832728"
+      "success": true,
+      "details": "Status: 200",
+      "timestamp": "2025-11-25T20:54:40.235274"
     },
     {
       "test": "Create product goal",
-      "success": false,
-      "details": "Status: 500, Expected: 200, Response: Internal Server Error",
-      "timestamp": "2025-11-25T20:53:59.876412"
+      "success": true,
+      "details": "Status: 200",
+      "timestamp": "2025-11-25T20:54:40.779653"
+    },
+    {
+      "test": "Get specific goal",
+      "success": true,
+      "details": "Status: 200",
+      "timestamp": "2025-11-25T20:54:40.853034"
+    },
+    {
+      "test": "Update goal",
+      "success": true,
+      "details": "Status: 200",
+      "timestamp": "2025-11-25T20:54:40.894875"
     },
     {
       "test": "Get all goals",
-      "success": false,
-      "details": "Status: 500, Expected: 200, Response: Internal Server Error",
-      "timestamp": "2025-11-25T20:53:59.916205"
+      "success": true,
+      "details": "Status: 200",
+      "timestamp": "2025-11-25T20:54:40.971435"
+    },
+    {
+      "test": "Get deposits (empty)",
+      "success": true,
+      "details": "Status: 200",
+      "timestamp": "2025-11-25T20:54:41.010659"
+    },
+    {
+      "test": "Create deposit",
+      "success": true,
+      "details": "Status: 200",
+      "timestamp": "2025-11-25T20:54:41.062462"
+    },
+    {
+      "test": "Create withdrawal",
+      "success": true,
+      "details": "Status: 200",
+      "timestamp": "2025-11-25T20:54:41.103489"
+    },
+    {
+      "test": "Get deposits with data",
+      "success": true,
+      "details": "Status: 200",
+      "timestamp": "2025-11-25T20:54:41.143503"
+    },
+    {
+      "test": "Get price history",
+      "success": true,
+      "details": "Status: 200",
+      "timestamp": "2025-11-25T20:54:41.223200"
+    },
+    {
+      "test": "Check product price",
+      "success": true,
+      "details": "Status: 500",
+      "timestamp": "2025-11-25T20:54:41.481439"
     },
     {
       "test": "Get dashboard stats",
-      "success": false,
-      "details": "Status: 500, Expected: 200, Response: Internal Server Error",
-      "timestamp": "2025-11-25T20:53:59.955189"
+      "success": true,
+      "details": "Status: 200",
+      "timestamp": "2025-11-25T20:54:41.559213"
     },
     {
       "test": "Get non-existent goal",
-      "success": false,
-      "details": "Status: 500, Expected: 404, Response: Internal Server Error",
-      "timestamp": "2025-11-25T20:53:59.994367"
+      "success": true,
+      "details": "Status: 404",
+      "timestamp": "2025-11-25T20:54:41.596271"
     },
     {
       "test": "Create invalid deposit",
-      "success": false,
-      "details": "Status: 500, Expected: 404, Response: Internal Server Error",
-      "timestamp": "2025-11-25T20:54:00.036532"
+      "success": true,
+      "details": "Status: 404",
+      "timestamp": "2025-11-25T20:54:41.631936"
+    },
+    {
+      "test": "Delete deposit",
+      "success": true,
+      "details": "Status: 200",
+      "timestamp": "2025-11-25T20:54:41.670522"
+    },
+    {
+      "test": "Delete goal",
+      "success": true,
+      "details": "Status: 200",
+      "timestamp": "2025-11-25T20:54:41.706070"
     }
   ]
 }
